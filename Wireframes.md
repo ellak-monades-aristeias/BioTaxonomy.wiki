@@ -1,8 +1,22 @@
 # Wireframes
-![Start Screen](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/Start_screen.png)
+##Αρχική Οθόνη
+![Start Screen](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/Start_screen.png)  
+Όταν ο χρήστης ανοίγει την εφαρμογή, βλέπει τους δύο πρώτους κόμβους του δέντρου, τα βασίλεια των ζώων και των φυτών που βρίσκονται στη πρώτη στήλη. Ο κάθε κόμβος περιέχει την εικόνα του αντίστοιχου άρθρου της Wikipedia.  
+Η κάθε στήλη αντιπροσωπεύει μια ταξινομική βαθμίδα.   
+Όταν ο χρήστης πατήσει το βελάκι που βρίσκεται δίπλα σε ένα κόμβο, τότε ο κόμβος αυτός αναπτύσσεται και στην επόμενη στήλη εμφανίζονται τα μέλη του. Ο χρήστης μπορεί κάθε στιγμή να ανοίξει οποιοδήποτε κόμβο θέλει, με το δέντρο να διαμορφώνεται ανάλογα.
 
-![Start Screen Expanded](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/Start_screen_expanded.png)
+##Η αρχική οθόνη με πλήρη ανάπτυξη κόμβων
+![Start Screen Expanded](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/Start_screen_expanded.png)  
 
-![Node Summary](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/node_summary.png)
+Εδώ φαίνεται το δέντρο σε πλήρη ανάπτυξη μέχρι τη τελευταία βαθμίδα. Οι στήλες εκτείνονται προς τα κάτω σε περίπτωση που δε χωράνε όλοι οι κόμβοι στην οθόνη και ο χρήστης μπορεί να τους δει με scroll down. 
 
-![Node Summary Single](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/node_summary_single_animal.png)
+##Περίληψη κόμβου
+![Node Summary](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/node_summary.png)  
+Αν ο χρήστης πατήσει πάνω σε κάποια από τις πρώτες έξι βαθμίδες εμφανίζεται ένα popup με την εικόνα του κόμβου, μια περίληψη και τα σημαντικότερα ζώα που ανήκουν σε αυτή τη βαθμίδα. Αυτό επιτρέπει στο χρήστη να έχει μια συνοπτική εικόνα της βαθμίδας. Η περίληψη είναι το πρώτο μέρος του κειμένου της wikipedia (όσο χωράει στο popup) και αν θέλει μπορεί να δει το πλήρες άρθρο.   
+##Περίληψη κόμβου της τελευταίας βαθμίδας
+![Node Summary Single](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/node_summary_single_animal.png)  
+Αν ο χρήστης πατήσει στο κόμβο κάποιου είδους, τότε εμφανίζονται μόνο η εικόνα και η περίληψη.
+
+### Σημειώσεις
+Τα μεγέθη των εικόνων και τα χρώματα των σχεδίων σε όλα τα διαγράμματα είναι ενδεικτικά.   
+Για τη δημιουργία των wireframes χρησιμοποιήθηκε το εργαλείο [Pencil](http://pencil.evolus.vn/)
