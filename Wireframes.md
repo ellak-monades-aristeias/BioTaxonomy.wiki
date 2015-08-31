@@ -59,12 +59,14 @@
 
 
 ###Πλήρες άρθρο  
-Θα μοιάζει με το σάιτ της wikipedia για κινητά (παράδειγμα [εδώ](https://en.m.wikipedia.org/wiki/Cat))  
+* Θα μοιάζει με το σάιτ της wikipedia για κινητά (παράδειγμα [εδώ](https://en.m.wikipedia.org/wiki/Cat))  
 
 ###Μενού
 ![Mobile summary](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/mobile_menu.png)
+* Όταν ο χρήστης πατήσει το κουμπί πάνω αριστερά στην οθόνη εμφανίζεται το μενού με τη μορφή μεγάλων κουμπιών για ευκολία στη χρήση. 
 
 ### Σχετικά με την εφαρμογή
+* Εμφανίζονται τα ίδια δεδομένα με αυτά της εφαρμογής για υπολογιστές. 
 
 
 
