@@ -3,6 +3,7 @@
 ***
 
 ## Εμφάνιση της εφαρμογής σε μεγάλες συσκευές  
+* Δείτε μια έκδοση των wireframes με κάποια παραδείγματα διαδραστικότητας [εδώ](https://projects.invisionapp.com/share/UB42390Z7#/screens/99030268).
 
 ***
 
@@ -39,6 +40,7 @@
 ### Σχετικά με την εφαρμογή
 ![About page](https://raw.githubusercontent.com/ellak-monades-aristeias/BioTaxonomy/wireframes/about.png)
 * Στη σελίδα αυτή εμφανίζονται πληροφορίες σχετικά με την εφαρμογή, οδηγίες χρήσης, ο σύνδεσμος στο github κτλ
+
 
 ***
 
