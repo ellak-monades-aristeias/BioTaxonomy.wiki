@@ -1,0 +1,1 @@
+Η εξαγωγή των δεδομένων θα γίνει με [SPARQL](http://www.w3.org/TR/rdf-sparql-query/) queries πάνω στη [DBpedia](http://wiki.dbpedia.org/), μια βάση δεδομένων που παρέχει τα δεδομένα της Wikipedia με δομημένο τρόπο ([παράδειγμα](http://dbpedia.org/page/Cat))
