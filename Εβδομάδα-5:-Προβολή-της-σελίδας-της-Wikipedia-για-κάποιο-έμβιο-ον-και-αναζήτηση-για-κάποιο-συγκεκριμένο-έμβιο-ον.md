@@ -192,6 +192,69 @@ function searchSuccess(_data) {
     }
 }
 ``` 
-Και το δεύτερο είδος αναζήτησης είναι αυτό που μπορεί να κάνει ο χρήστης στη σελίδα index.html. Σε αυτό το είδος αναζήτησης, το δέντρο διαμόρφώνεται ανάλογα με τον όρο αναζήτησης. Εκτελείται η συνάρτηση executeQuery, που χρησιμοποιείται όταν ο χρήστης ανοίγει ένα κόμβο, και εκτελείται τόσες φ
+Και το δεύτερο είδος αναζήτησης είναι αυτό που μπορεί να κάνει ο χρήστης στη σελίδα index.html. Σε αυτό το είδος αναζήτησης, το δέντρο διαμόρφώνεται ανάλογα με τον όρο αναζήτησης. Εκτελείται η συνάρτηση executeQuery, που χρησιμοποιείται όταν ο χρήστης ανοίγει ένα κόμβο, και εκτελείται τόσες φορές μέχρι να γεμίσει το δέντρο ως τη τάξη του όρου αναζήτησης. 
 ```javascript
+function makeSearchTreeSuccess(_data){
+	$("#kingdom").nextAll().html(""); 
+	var kingdom ='';
+	var phylum ='';
+	var classis ='';
+	var order = '';
+	var family = '';
+	var genus = '';
+	var type = '';
+	var results = _data.results.bindings;
+	 for (var i in results) {
+		 
+			if (results[i].kingdom!=undefined){
+				var kingdom = nameFromUrl(results[i].kingdom.value);
+				kingdom=kingdom.replace(/ /g,"_");
+			}
+			if (results[i].phylum!=undefined){
+				var phylum = nameFromUrl(results[i].phylum.value);
+				phylum=phylum.replace(/ /g,"_");
+			}
+			if (results[i].classis!=undefined){
+				var classis = nameFromUrl(results[i].classis.value);
+				classis=classis.replace(/ /g,"_");
+			}
+			if (results[i].order!=undefined){
+				var order = nameFromUrl(results[i].order.value);
+				order=order.replace(/ /g,"_");
+			}
+			if (results[i].family!=undefined){
+				var family = nameFromUrl(results[i].family.value);
+				family=family.replace(/ /g,"_");
+			}
+			if (results[i].genus!=undefined){
+				var genus = nameFromUrl(results[i].genus.value);
+				genus=genus.replace(/ /g,"_");
+			}
+		console.log("phylum is "+phylum)
+	if (kingdom=='Animal'||kingdom=='Animalia')	
+		kingdom_type="Animal";
+	if (kingdom=='Plant'||kingdom=='Plantae')
+		kingdom_type="Plant";
+	 }
+//Find phylums	 
+	query = getOpenQuery(kingdom_type, 'kingdom', 'phylum');
+	console.log(query);
+    executeQuery(query, 'phylum', type);
+//Find classes
+	query = getOpenQuery(phylum, 'phylum', 'class');
+	console.log(query);
+    executeQuery(query, 'class', phylum);
+//Find orders
+	query = getOpenQuery(classis, 'class', 'order');
+	console.log(query);
+    executeQuery(query, 'order', classis);
+//Find families
+	query = getOpenQuery(order, 'order', 'family');
+	console.log(query);
+    executeQuery(query, 'family', order);
+//Find genii
+	query = getOpenQuery(family, 'family', 'genus');
+	console.log(query);
+    executeQuery(query, 'genus', family);
+}
 ```
