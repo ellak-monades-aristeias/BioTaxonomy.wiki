@@ -9,13 +9,13 @@
 ###1400 px  
 ![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/1400px_site.jpg?raw=true)
 
-###Index.html στα 1200 px  
+###1200 px  
 ![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/1200px_site.jpg?raw=true)
 
-###Index.html στα 720 px    
+###720 px    
 ![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/720px_site.jpg?raw=true)
 
-###Index.html στα 417 px  
+###417 px  
 ![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/417px_site.jpg?raw=true)
 
 Στα κινητά η μορφή αλλάζει εντελώς με τα όντα να στοιβάζονται το ένα πάνω από το άλλο. Αυτό επιτυγχάνεται με τη δυναμική εμφώλευση των στηλών που περιέχουν τα όντα. 
