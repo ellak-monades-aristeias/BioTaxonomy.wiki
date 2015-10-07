@@ -18,4 +18,138 @@
 ###417 px  
 ![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/417px_site.jpg?raw=true)
 
-Στα κινητά η μορφή αλλάζει εντελώς με τα όντα να στοιβάζονται το ένα πάνω από το άλλο. Αυτό επιτυγχάνεται με τη δυναμική εμφώλευση των στηλών που περιέχουν τα όντα. 
+Στα κινητά η μορφή αλλάζει εντελώς με τους κόμβους να στοιβάζονται ο ένας πάνω στον άλλο. Για να εμφανίζονται οι κόμβοι στο κατάλληλο σημείο (κάτω από το κόμβο που άνοιξε ο χρήστης) πρέπει να γίνει δυναμική εμφώλευση των στηλών που περιέχουν τους κόμβους.  
+
+```javascript
+ startLoading('#' + next_rank+'>div');
+        if ($(window).width() <= 480) {
+            console.log($(this).parent().parent().parent())
+            var mobilePlace = $(this).parent().parent().parent();
+            var contents = $("#" + next_rank).detach();
+            mobilePlace.after(contents);
+        }
+```
+Η μετατροπή αυτή πρέπει να γίνεται και κάθε φορά που γίνεται αυξομείωση του μεγέθους του παραθύρου του browser για όλες τις στήλες με τους κόμβους.  
+
+```javascript 
+
+        function ChangeDiv(width){
+		
+        if (width <= 480) {
+		
+		//put img in button
+		 $( ".thumbnail>img" ).wrap( '<button class="btn btn-info details" data-target="#myModal" data-toggle="modal" type="button"> </button>');
+
+		var contents='';
+        $(".glyphicon-menu-right").addClass("glyphicon-plus-sign");
+        $(".glyphicon-menu-right").removeClass("glyphicon-menu-right");
+
+        if( $('#kingdom').find('.selected').length){
+
+        contents=$('#phylum').detach();
+        $('#kingdom').find('.selected').after(contents);
+        }
+        if( $('#phylum').find('.selected').length){
+        contents=$('#class').detach();
+        $('#phylum').find('.selected').after(contents);
+        }
+
+        if( $('#class').find('.selected').length){
+        contents=$('#order').detach();
+        $('#class').find('.selected').after(contents);
+        }
+
+        if( $('#order').find('.selected').length){
+        contents=$('#family').detach();
+        $('#order').find('.selected').after(contents);
+        }
+
+        if( $('#family').find('.selected').length){
+        contents=$('#genus').detach();
+        $('#family').find('.selected').after(contents);
+        }
+        if( $('#genus').find('.selected').length){
+        contents=$('#species').detach();
+        $('#genus').find('.selected').after(contents);
+        }
+
+        } else {
+//remove img from button
+$( "button>.img-rounded" ).unwrap();
+
+        $(".glyphicon-plus-sign").addClass("glyphicon-menu-right");
+        $(".glyphicon-plus-sign").removeClass("glyphicon-plus-sign");
+
+        contents=$('#phylum').detach();        
+        $('#tree_container').children('.col-sm-1:nth-child(1)').after(contents)
+
+        contents=$('#class').detach();
+        $('#tree_container').children('.col-sm-1:nth-child(2)').after(contents)
+
+        contents=$('#order').detach();
+        $('#tree_container').children('.col-sm-1:nth-child(3)').after(contents)
+        contents=$('#family').detach();
+        $('#tree_container').children('.col-sm-1:nth-child(4)').after(contents)
+
+        contents=$('#genus').detach();
+        $('#tree_container').children('.col-sm-1:nth-child(5)').after(contents)
+
+        contents=$('#species').detach();
+        $('#tree_container').children('.col-sm-1:nth-child(6)').after(contents)
+
+        }
+        }
+
+        $(function() {
+        $('button').prop('disabled', false);
+
+        $('.caption p').quickfit();
+        });
+
+        $(function () {
+        var onLoadWidth = $(window).width();
+        ChangeDiv(onLoadWidth);
+        $(window).resize(function () {
+        var resizeWidth = $(window).width();
+        ChangeDiv(resizeWidth);
+        });
+        })
+```
+Η συνάρτηση quickfit(); συρρικνώνει τους τίτλους των κόμβων προκειμένου να χωράνε στα divs τους χωρίς να χρειάζεται να γίνεται αναδίπλωση. Στα κινητά αλλάζει και το γραφικό του κουμπιού για το άνοιγμα.  
+
+Όταν ο χρήστης επιλέξει ένα κόμβο, αφαιρείται η κλάση selected αν υπάρχει σε κάποιο κόμβο της ίδιας στήλης και προστίθεται στο κόμβο που άνοιξε ο χρήστης.  
+```javascript
+function selectRank(button, rank) {
+    $('#' + rank + ' .thumbnail').removeClass('selected');
+    button.closest('.thumbnail').addClass('selected');
+}
+```
+Προστέθηκαν γραφικά που εμφανίζονται ενώ φορτώνει το περιεχόμενο των στηλών. 
+```javascript
+function startLoading(container) {
+    $(container).after(
+        "<span><span class='glyphicon glyphicon-refresh glyphicon-refresh-animate'></span> Loading...</span>"
+    );
+}
+
+function stopLoading(container) {
+  
+	 $(container).next("span").remove();
+}
+```
+Οι εικόνες λαμβάνονται σε δύο μεγέθη, 200px για τις μικρογραφίες και 300px για το παράθυρο με τις λεπτομέρειες για εξοικονόμηση χώρου και bandwidth (λόγω του μεγάλου πλήθους των εικόνων).
+
+```javascript
+function shrinkImg200(thumb_url) {
+    var shrinkedImg = thumb_url.replace('width=300', 'width=200');
+    return shrinkedImg;
+}
+
+function getImg300(thumb_url) {
+        var bigImg = thumb_url.replace('width=200', 'width=300');
+        return bigImg;
+    }
+```
+
+
+
