@@ -124,7 +124,8 @@ function selectRank(button, rank) {
     button.closest('.thumbnail').addClass('selected');
 }
 ```
-Προστέθηκαν γραφικά που εμφανίζονται ενώ φορτώνει το περιεχόμενο των στηλών. 
+Προστέθηκε γραφικό που εμφανίζεται ενώ φορτώνει το περιεχόμενο των στηλών. 
+![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/loading.jpg?raw=true)  
 ```javascript
 function startLoading(container) {
     $(container).after(
@@ -150,6 +151,15 @@ function getImg300(thumb_url) {
         return bigImg;
     }
 ```
+
+###Λεπτομέρειες    
+Το παράθυρο των λεπτομερειών υλοποιήθηκε τελικά με modal παράθυρο του bootstrap για να μη χρησιμοποιηθεί επιπλέον plugin.  
+
+![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/details.jpg?raw=true)
+
+##Article.html  
+![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/article_small.jpg?raw=true)
+![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/article_big.jpg?raw=true)
 
 
 
