@@ -158,8 +158,75 @@ function getImg300(thumb_url) {
 ![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/details.jpg?raw=true)
 
 ##Article.html  
-![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/article_small.jpg?raw=true)
-![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/article_big.jpg?raw=true)
+Η σελίδα με το άρθρο της wikipedia έγινε responsive με τη βοήθεια κλάσεων του bootstrap και μιας συνάρτησης javascript που μετακινούν τις στήλες όταν γίνεται αυξομείωση του μεγέθους της οθόνης. 
+```javascript
+  <div class="container-fluid" id="article_container">
+            <div class="row row-margin" id="titleRow">
+                <div class="col-lg-2 col-md-2 col-sm-2 hidden-xs text-center">
+                    <a href="javascript:goBack()">Επιστροφή</a>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-8 text-center">
+                    <h1 id="title"></h1>
+                </div>
+                <div class="col-lg-2 col-md-2 col-sm-2 text-center" id=
+                "wikiColumn">
+                    <a href="#" id="wikiLink" target="_blank">Σελίδα της
+                    wikipedia</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class=
+                "col-lg-2 col-lg-push-10 col-md-3 col-md-push-9 col-sm-6">
+                    <div id="custom_info" style="word-wrap: break-word;"></div>
+                </div>
+                <div class=
+                "col-lg-2 col-lg-pull-2 hidden-md col-sm-6 text-center" id=
+                "statisticsCol">
+                    <table class="table" id="statistics">
+                        <tr>
+                            <td id="totalNumber"></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <canvas height="190px" id="myChart" width=
+                                "190px"></canvas>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td id="current"></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class=
+                "col-lg-8 col-lg-pull-2 col-md-9 col-md-pull-3 col-sm-12">
+                    <div id="article"></div>
+                </div>
+            </div>
+        </div>
 
+ function ChangeDiv(width){
+        if (width < 1200 && width > 992) {
+
+        $("#custom_info").after($("#statistics"));
+        } else {
+
+        $("#statistics").appendTo($("#statisticsCol"));
+        }
+        }
+
+        $(function () {
+        var onLoadWidth = $(window).width();
+        ChangeDiv(onLoadWidth);
+        $(window).resize(function () {
+        var resizeWidth = $(window).width();
+        ChangeDiv(resizeWidth);
+        });
+        })
+```
+Αυτή είναι η εμφάνιση της σελίδας σε μεγάλες οθόνες.  
+![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/article_small.jpg?raw=true)
+Όταν η οθόνη είναι ανάμεσα από 992 και 1200 pixels, εμφανίζονται πρώτα οι δύο στήλες με πληροφορίες και μετά το κείμενο.  
+![](https://github.com/ellak-monades-aristeias/BioTaxonomy/blob/wireframes/article_big.jpg?raw=true)
+Στα κινητά εμφανίζεται πρώτα το infobox μιας και είναι η πιο σημαντική πληροφορία. 
 
 
